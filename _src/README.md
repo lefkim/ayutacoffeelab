@@ -46,3 +46,7 @@ LAB_CONTACT_EMAIL=협업메일주소 python3 archive.py ..
 
 ## 산지 보강 (origin_deep.py)
 - 산지 페이지 '숫자로 보기·더 자세히·출처' 칸은 `origin_deep.py`의 `DEEP`에 slug별로 적어요 (ko/en). 지금은 가요.
+
+## 용어 자동 링크
+- 한국어 페이지(산지·섬·LAB 노트) 본문에 `glossary_data.py`의 `LINK_KEYS`에 있는 말이 나오면 용어 사전으로 자동 연결돼요. 페이지마다 같은 용어는 처음 한 번만.
+- 새 용어를 연결하려면 `GLOSS`에 용어를 넣고, `LINK_KEYS`에 "본문 속 표현": "사전 용어 이름"을 추가하세요. 공용 코드는 `gloss.py`.

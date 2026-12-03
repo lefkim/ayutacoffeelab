@@ -3,6 +3,7 @@ import json, re, sys, html, os
 from common import *
 from lab import NOTES, SERIES
 from glossary_data import GLOSS
+from gloss import all_terms, glossary, GLOSS_ALIAS, autolink, GL_CSS
 from origin_deep import DEEP
 from updates import UPDATES
 from archive_contact import contact_link
@@ -90,7 +91,7 @@ for i in ISLANDS:
 
 NOTE_ISLAND = {"lab-coffee-001": ["java"], "lab-coffee-002": ["java", "sumatra"]}
 
-CSS = BASE_CSS + """
+CSS = BASE_CSS + GL_CSS + """
   .dnums{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;margin-top:14px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
   .dnums div{background:#fff;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
   .dnums span{font-size:11.5px;color:var(--mud);font-weight:700} .dnums b{font-size:15px;line-height:1.4}
@@ -226,14 +227,14 @@ DEEP_UI = {"ko": dict(nums="숫자로 보기", story="더 자세히", src="이 �
            "en": dict(nums="At a glance", story="In depth", src="Sources for this story", upd="Updated {}")}
 
 
-def deep_block(slug, lang):
+def deep_block(slug, lang, used=None):
     d = DEEP.get(slug)
     if not d:
         return ""
     t = DEEP_UI[lang]; x = d[lang]
     srcs = x.get("sources") or d["ko"]["sources"]
     nums = "".join(f'<div><span>{k}</span><b>{v}</b></div>' for k, v in x["facts"])
-    ch = "".join(f'<section class="dch"><div class="n">{i:02d}</div><h3>{h}</h3><div class="dp">{p}</div></section>' for i, (h, p) in enumerate(x["chapters"], 1))
+    ch = "".join(f'<section class="dch"><div class="n">{i:02d}</div><h3>{h}</h3><div class="dp">{autolink(p, used) if used is not None else p}</div></section>' for i, (h, p) in enumerate(x["chapters"], 1))
     note = f'<p class="dnote">{x["note"]}</p>' if x.get("note") else ""
     sl = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a></li>' for n, u in srcs)
     return f'''<div class="label">{t["nums"]}</div>
@@ -261,12 +262,14 @@ def origin_page(o0, lang="ko"):
     others = [x for x in IS[o["island"]]["origins"] if x["slug"] != o["slug"]]
     sib = (f'<div class="label">{u["others"].format(isl["kr"])}</div><div class="olist">' + "".join(ocard(x, lang) for x in others) + "</div>") if others else ""
     src = u["src"].format(MAP_SRC if lang == "ko" else MAP_SRC_EN)
+    used = set() if lang == "ko" else None
+    lk = (lambda h: autolink(h, used)) if used is not None else (lambda h: h)
     body = f'''  <div class="crumbbar"><div class="crumb"><a href="index.html">{u["site"]}</a><span>›</span><a href="island-{isl["slug"]}.html">{isl["kr"]}</a><span>›</span>{o["short"].split(" · ")[-1]}</div>%%LANG%%</div>
   <header>
     <div class="eyebrow">{u["origin_n"].format(isl["kr"], o["no"])}</div>
     <h1>{o["title"]}<span class="kind">{o["kind"]}</span></h1>
     <div class="en">{o0["en"]} · {IS[o["island"]]["en"]}, Indonesia</div>
-    <p class="lead">{o["memo"]}</p>
+    <p class="lead">{lk(o["memo"])}</p>
   </header>
 
   <div class="label">{u["flavor"]}</div>
@@ -274,9 +277,9 @@ def origin_page(o0, lang="ko"):
   <p class="note">{u["flavor_note"]}</p>
 
   <div class="label">{u["info"]}</div>
-  <div class="tbl">{spec_rows(o, lang)}</div>
+  <div class="tbl">{lk(spec_rows(o, lang))}</div>
 
-  {deep_block(o0["slug"], lang)}
+  {deep_block(o0["slug"], lang, used)}
 
   {ay}
 
@@ -291,7 +294,7 @@ def origin_page(o0, lang="ko"):
 
 
 def island_page(isl0, lang="ko"):
-    u = UI[lang]; P = "../" if lang == "en" else ""
+    u = UI[lang]; P = "../" if lang == "en" else ""; used = set()
     isl = I(isl0, lang)
     ol = "".join(ocard(o, lang) for o in isl0["origins"])
     notes = [n for n in NOTES if isl0["slug"] in NOTE_ISLAND.get(n["slug"], [])]
@@ -318,7 +321,7 @@ def island_page(isl0, lang="ko"):
   <div class="olist">{ol}</div>
 
   <div class="label">{u["facts"]}</div>
-  <ul class="facts">{"".join(f"<li>{f}</li>" for f in isl["facts"])}</ul>
+  <ul class="facts">{"".join(f"<li>{autolink(f, used) if lang == 'ko' else f}</li>" for f in isl["facts"])}</ul>
 
   {nb}
 
@@ -597,48 +600,6 @@ HOME_UI = {
             foot='<div class="foot"><b>AYUTA COFFEE LAB</b><br>Ayuta Trading Co., Ltd.</div>', cover="Short cover", gl="", yt="AYUTA COFFEE LAB on YouTube", yt_s="Stories of Indonesian coffee and vanilla that make every cup taste better (in Korean)"),
 }
 LAB_IMG = {n["slug"]: n["slug"][4:] for n in NOTES}
-
-
-# 같은 말을 다르게 쓰는 경우 (검색용 별칭)
-GLOSS_ALIAS = {
-    "BP": "비피 로부스타 클론", "Tugusari": "투구사리", "Lini S (S795)": "라인에스 린이에스 s라인 에스795",
-    "Sigararutang": "시가라루탕 시가라 우탕", "Kartika": "카르티카", "Typica / Typika": "티피카 티피카종",
-    "Kopyol": "코퓰 코피올", "Red Bourbon": "레드 버번 레드부르봉 부르봉 버본",
-    "내추럴 (Natural)": "내추럴 내츄럴 natural 건식", "익스텐디드 내추럴 (Extended Natural)": "익스텐디드 익스텐드 롱 내추럴",
-    "아나에로빅 (Anaerobic)": "애너로빅 혐기 무산소 anaerobic", "웨트헐 / 길링 바사 (Giling Basah)": "웻헐 웻헐링 웨트헐링 웨트 헐 wet hull wet-hulled 길링바사 습식 탈각 세미워시",
-    "풀워시 (Full Wash · 워시드)": "풀워시드 풀 워시 워시드 washed 수세식 습식", "신도로 · 숨빙 (Sindoro · Sumbing)": "신도로 숨빙 산",
-    "커핑 점수": "커핑 스코어 cupping score sca 점수", "밀도 (g/L)": "밀도 density", "그레이드 G1–G3": "등급 그레이드 grade g1 g2 g3", "핸드픽 (Hand-pick)": "핸드픽 핸드피킹 손으로 골라 선별",
-}
-
-
-def glossary():
-    """생두 도감의 '용어 풀이'를 검색에 넣는다: (용어, 앵커, 풀이)"""
-    p = f"{OUT}/bean_catalog.html"
-    if not os.path.exists(p):
-        return []
-    src = open(p, encoding="utf-8").read()
-    out = []
-    for gid, term, d in re.findall(r'<div class="gt" id="(g-\d+)"><b>(.*?)</b>\s*[—-]\s*(.*?)</div>', src, re.S):
-        d = re.sub("<[^>]+>", "", d).strip()
-        out.append((re.sub("<[^>]+>", "", term).strip(), gid, d))
-    return out
-
-
-def tid(i):
-    return f"t-{i}"
-
-
-def all_terms():
-    """(그룹, 용어, 별칭, 풀이, 링크, 앵커) — 용어 사전 + 생두 도감 용어 풀이"""
-    out = []
-    for g, items in GLOSS:
-        for t, al, d, u in items:
-            out.append((g, t, al, d, u))
-    names = {t for _, t, _, _, _ in out}
-    for t, gid, d in glossary():
-        if t not in names:
-            out.append(("생두 도감 용어", t, GLOSS_ALIAS.get(t, ""), d, f"bean_catalog.html#{gid}"))
-    return [(g, t, al, d, u, tid(i + 1)) for i, (g, t, al, d, u) in enumerate(out)]
 
 
 def glossary_page():

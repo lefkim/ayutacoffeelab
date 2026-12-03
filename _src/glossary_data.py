@@ -8,6 +8,7 @@ GLOSS = [
   ("굴라 아렌 (Gula Aren)", "굴라아렌 gula aren 야자 설탕 팜슈가 코피 수수 굴라 아렌 흑당", "사탕야자 수액을 졸여 만든 설탕. 이걸 넣은 '코피 수수 굴라 아렌'은 인도네시아 도시 카페의 대표 메뉴예요.", ""),
   ("코피 조스 (Kopi Joss)", "조스 joss 숯 커피 족자카르타", "족자카르타 노점의 커피. 뜨거운 숯을 커피에 넣어요.", "lab-coffee-001.html"),
   ("코피 루왁 (Kopi Luwak)", "루왁 luwak 사향고양이 고양이 똥 커피", "사향고양이(루왁)가 먹고 배설한 커피 열매에서 얻은 생두. 아주 비싸게 팔리지만, 사향고양이를 우리에 가둬 키우는 사육 방식은 동물 학대라는 비판을 받아요.", "lab-coffee-002.html"),
+  ("산게르 (Sanger)", "산게르 sanger 상거 아체 커피 연유", "연유와 설탕을 조금 넣되 커피 맛이 앞서게 만든 아체식 커피. 이름은 '서로 이해한다'는 뜻의 말에서 왔다고 해요.", "origin-gayo.html"),
   ("와룽 코피 (Warung Kopi)", "와룽 warung warkop 와르콥 노점 커피집", "동네의 작은 커피 가게·노점. 줄여서 '와르콥(Warkop)'이라고도 해요.", ""),
   ("코피 라낭 (Kopi Lanang)", "라낭 lanang 피베리 peaberry 숫커피", "열매 하나에 생두가 한 알만 둥글게 든 것(피베리). '라낭'은 자바어로 '남자'라는 뜻이에요.", ""),
  ]),
@@ -30,3 +31,22 @@ GLOSS = [
   ("바닐린 (Vanillin)", "바닐린 vanillin 바닐라향 합성향료", "바닐라 향의 주성분. 큐어링을 거치며 생겨요. 시중의 바닐라 향은 대부분 따로 만든 바닐린이에요.", "lab-vanilla-002.html"),
  ]),
 ]
+
+# 본문에서 이 말이 나오면 용어 사전으로 연결해요 (본문 속 표현 → 사전의 용어 이름). 페이지마다 처음 한 번만 링크돼요.
+LINK_KEYS = {
+    "길링 바사": "웨트헐 / 길링 바사 (Giling Basah)", "길링바사": "웨트헐 / 길링 바사 (Giling Basah)",
+    "웨트헐": "웨트헐 / 길링 바사 (Giling Basah)", "웻헐": "웨트헐 / 길링 바사 (Giling Basah)",
+    "아나에로빅": "아나에로빅 (Anaerobic)", "익스텐디드 내추럴": "익스텐디드 내추럴 (Extended Natural)",
+    "내추럴": "내추럴 (Natural)", "풀워시": "풀워시 (Full Wash · 워시드)", "워시드": "풀워시 (Full Wash · 워시드)",
+    "BP": "BP", "Tugusari": "Tugusari", "투구사리": "Tugusari", "S795": "Lini S (S795)", "Lini S": "Lini S (S795)",
+    "Sigararutang": "Sigararutang", "시가라루탕": "Sigararutang", "Kartika": "Kartika", "카르티카": "Kartika",
+    "Typica": "Typica / Typika", "티피카": "Typica / Typika", "Kopyol": "Kopyol", "코퓰": "Kopyol",
+    "Red Bourbon": "Red Bourbon", "레드 버번": "Red Bourbon", "커핑 점수": "커핑 점수", "핸드픽": "핸드픽 (Hand-pick)",
+    "코피 투브룩": "코피 투브룩 (Kopi Tubruk)", "코피 수수": "코피 수수 (Kopi Susu)", "굴라 아렌": "굴라 아렌 (Gula Aren)",
+    "코피 조스": "코피 조스 (Kopi Joss)", "코피 루왁": "코피 루왁 (Kopi Luwak)", "루왁 커피": "코피 루왁 (Kopi Luwak)",
+    "와룽 코피": "와룽 코피 (Warung Kopi)", "코피 라낭": "코피 라낭 (Kopi Lanang)", "피베리": "코피 라낭 (Kopi Lanang)",
+    "산게르": "산게르 (Sanger)", "아라비카": "아라비카 (Arabica)", "로부스타": "로부스타 (Robusta)", "리베리카": "리베리카 (Liberica)",
+    "아살란": "아살란 (Asalan)", "파치먼트": "가바 (Gabah)", "페틱 메라": "페틱 메라 (Petik Merah)",
+    "지리적 표시": "지리적 표시 (Indikasi Geografis)", "큐어링": "큐어링 (Curing)", "바닐린": "바닐린 (Vanillin)",
+    "인공 수분": "인공 수분", "플라니폴리아": "바닐라 플라니폴리아 (Vanilla planifolia)",
+}

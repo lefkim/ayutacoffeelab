@@ -1,8 +1,9 @@
 import html, re
 from common import *
+from gloss import autolink, GL_CSS
 from i18n_en import NOTES_EN
 
-LAB_CSS = BASE_CSS + """
+LAB_CSS = BASE_CSS + GL_CSS + """
   .meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--mud);margin-top:12px}
   .facts{display:flex;margin-top:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
   .fa{flex:1;padding:15px 8px;text-align:center} .fa+.fa{border-left:1px solid var(--line-soft)}
@@ -291,8 +292,10 @@ def note_page(i, lang="ko"):
     code = f"{n['series']} LAB {n['no']}"
     im = IMG[n["slug"]]
     facts = "".join(f'<div class="fa"><div class="l">{l}</div><div class="v">{v}</div></div>' for l, v in n["facts"])
+    used = set()
+    lk = (lambda h: autolink(h, used)) if lang == "ko" else (lambda h: h)
     chs = "".join(
-        f'<section class="ch"><div class="n">{k+1:02d}</div><h2>{h}</h2><p>{p}</p>'
+        f'<section class="ch"><div class="n">{k+1:02d}</div><h2>{h}</h2><p>{lk(p)}</p>'
         + (f'<figure class="shot"><img src="{P}img/lab/{im}-{k+1}.jpg" width="720" height="867" loading="lazy" alt="{u["shot"]}: {re.sub("<[^>]+>", "", h)}"></figure>' if k + 1 in SHOTS[n["slug"]] else "")
         + '</section>'
         for k, (h, p) in enumerate(n["chapters"]))
