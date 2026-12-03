@@ -55,7 +55,7 @@ def all_terms():
     names = {t for _, t, _, _, _ in out}
     for t, gid, d in glossary():
         if t not in names:
-            out.append(("생두 도감 용어", t, GLOSS_ALIAS.get(t, ""), d, f"bean_catalog.html#{gid}"))
+            out.append(("생두 도감 용어", t, GLOSS_ALIAS.get(t, ""), d, ""))
     return [(g, t, al, d, u, tid(t)) for (g, t, al, d, u) in out]
 
 

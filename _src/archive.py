@@ -602,14 +602,28 @@ HOME_UI = {
 LAB_IMG = {n["slug"]: n["slug"][4:] for n in NOTES}
 
 
+def gl_dest(u):
+    """용어 사전 링크에 '어디로 가는지'를 적는다"""
+    f = u.split("#")[0].replace(".html", "")
+    if f == "bean_catalog":
+        return "생두 도감에서 보기 →"
+    for n in NOTES:
+        if n["slug"] == f:
+            return f"관련 이야기 · {n['title']} →"
+    for o in ORIGINS:
+        if o["slug"] == f:
+            return f"관련 산지 · {O(o, 'ko')['title']} →"
+    return "관련 페이지 →"
+
+
 def glossary_page():
     terms = all_terms()
     groups = []
     for g, t, al, d, u, a in terms:
         if not groups or groups[-1][0] != g:
             groups.append((g, []))
-        more = f' <a href="{u}">자세히 →</a>' if u else ""
-        groups[-1][1].append(f'<li id="{a}"><b>{t}</b><span>{d}{more}</span></li>')
+        more = f'<a class="gm" href="{u}">{gl_dest(u)}</a>' if u else ""
+        groups[-1][1].append(f'<li id="{a}"><b>{t}</b><span>{d}</span>{more}</li>')
     body = "".join(f'<div class="label">{g}</div><ul class="gl">{"".join(li)}</ul>' for g, li in groups)
     css = """
   .gl{list-style:none;margin:14px 0 0;padding:0;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
@@ -617,7 +631,8 @@ def glossary_page():
   .gl li+li{border-top:1px solid var(--line-soft)}
   .gl b{font-size:15px;font-weight:800}
   .gl span{font-size:14px;line-height:1.7;color:var(--ink-soft)}
-  .gl a{color:var(--green-deep);font-weight:700;text-decoration:none;white-space:nowrap}
+  .gl a.gm{align-self:flex-start;margin-top:4px;font-size:12.5px;color:var(--green-deep);font-weight:700;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 11px}
+  .gl a.gm:hover{border-color:var(--green-deep)}
   .gl li:target{background:#fbefc9}"""
     title = "인도네시아 커피 용어 사전 · 아유타 커피랩"
     desc = "코피 투브룩, 코피 수수, 굴라 아렌, 코피 루왁, 길링 바사, 아살란, 로부스타까지. 인도네시아 커피와 바닐라 용어를 한국어로 쉽게 풀었어요."
