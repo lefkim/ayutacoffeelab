@@ -3,6 +3,8 @@ import json, re, sys, html, os
 from common import *
 from lab import NOTES, SERIES
 from glossary_data import GLOSS
+from origin_deep import DEEP
+from updates import UPDATES
 from archive_contact import contact_link
 from i18n_en import ISLANDS_EN, ORIGINS_EN, SPEC_KEYS, KIND, NOTES_EN
 
@@ -89,6 +91,18 @@ for i in ISLANDS:
 NOTE_ISLAND = {"lab-coffee-001": ["java"], "lab-coffee-002": ["java", "sumatra"]}
 
 CSS = BASE_CSS + """
+  .dnums{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;margin-top:14px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .dnums div{background:#fff;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+  .dnums span{font-size:11.5px;color:var(--mud);font-weight:700} .dnums b{font-size:15px;line-height:1.4}
+  .dupd{font-family:var(--sans,inherit);letter-spacing:0;text-transform:none;font-size:11px;color:var(--ic);font-weight:700}
+  .dch{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 17px 15px;margin-top:11px}
+  .dch .n{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--ic);letter-spacing:.08em}
+  .dch h3{font-size:17px;margin:4px 0 7px;line-height:1.4}
+  .dch ul{margin:10px 0 10px;padding-left:18px;font-size:14.5px;line-height:1.8;color:var(--ink-soft)} .dch li{margin:3px 0}
+  .dch .dp{margin:0;font-size:14.5px;line-height:1.85;color:var(--ink-soft)} .dch b{color:var(--ink)}
+  .dnote{font-size:13px;line-height:1.7;color:var(--mud);margin:12px 4px 0}
+  .dsrc{margin-top:14px;font-size:12.5px;color:var(--mud)} .dsrc summary{cursor:pointer;font-weight:700}
+  .dsrc ol{margin:8px 0 0;padding-left:20px;line-height:1.8} .dsrc a{color:var(--mud)}
   .wrap{max-width:720px}
   .crumb{font-size:12.5px;color:var(--mud);margin-top:20px;font-weight:600}
   .crumb a{color:var(--mud);text-decoration:none} .crumb a:hover{color:var(--green-deep)}
@@ -208,6 +222,27 @@ def ocard(o, lang, cur=None):
     return f'<a class="oc{c}" style="--ic:{IS[o["island"]]["color"]}" href="{o["slug"]}.html"><div class="t">{o["short"]}{small}</div><div class="d">{" · ".join(o["chips"][:3])}</div></a>'
 
 
+DEEP_UI = {"ko": dict(nums="숫자로 보기", story="더 자세히", src="이 산지 이야기의 출처", upd="{} 보강"),
+           "en": dict(nums="At a glance", story="In depth", src="Sources for this story", upd="Updated {}")}
+
+
+def deep_block(slug, lang):
+    d = DEEP.get(slug)
+    if not d:
+        return ""
+    t = DEEP_UI[lang]; x = d[lang]
+    srcs = x.get("sources") or d["ko"]["sources"]
+    nums = "".join(f'<div><span>{k}</span><b>{v}</b></div>' for k, v in x["facts"])
+    ch = "".join(f'<section class="dch"><div class="n">{i:02d}</div><h3>{h}</h3><div class="dp">{p}</div></section>' for i, (h, p) in enumerate(x["chapters"], 1))
+    note = f'<p class="dnote">{x["note"]}</p>' if x.get("note") else ""
+    sl = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a></li>' for n, u in srcs)
+    return f'''<div class="label">{t["nums"]}</div>
+  <div class="dnums">{nums}</div>
+  <div class="label">{t["story"]} <small class="dupd">{t["upd"].format(d["updated"])}</small></div>
+  {ch}{note}
+  <details class="dsrc"><summary>{t["src"]} ({len(srcs)})</summary><ol>{sl}</ol></details>'''
+
+
 def origin_page(o0, lang="ko"):
     u = UI[lang]; P = "../" if lang == "en" else ""
     o = O(o0, lang); isl = I(IS[o["island"]], lang)
@@ -240,6 +275,8 @@ def origin_page(o0, lang="ko"):
 
   <div class="label">{u["info"]}</div>
   <div class="tbl">{spec_rows(o, lang)}</div>
+
+  {deep_block(o0["slug"], lang)}
 
   {ay}
 
@@ -315,6 +352,13 @@ HOME_CSS = BASE_CSS + """
   .res .rt{min-width:0}.res em{display:block;font-style:normal;font-weight:500;font-size:12.5px;line-height:1.5;color:var(--ink-soft);margin-top:3px}
   .res .none{padding:12px 15px;font-size:13.5px;color:var(--mud)}
   .count{font-family:var(--mono);font-size:11px;color:var(--mud);letter-spacing:.08em;margin-top:12px}
+  .news{display:flex;align-items:center;gap:9px;padding:9px 16px;background:#2b2118;color:#f6efe4;text-decoration:none;font-size:13px;line-height:1.4}
+  .news:hover .nt{text-decoration:underline;text-underline-offset:3px}
+  .news b{flex:none;font-family:var(--mono);font-size:10px;letter-spacing:.12em;background:#8B1E3F;color:#fff;border-radius:4px;padding:3px 6px}
+  .news .nd{flex:none;font-family:var(--mono);font-size:11px;opacity:.65}
+  .news .nt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+  .news .na{flex:none;opacity:.8}
+  @media(min-width:700px){.news{justify-content:center}.news .nt{flex:0 1 auto}}
   .count a{color:var(--green-deep);font-weight:700;text-decoration:underline;text-underline-offset:3px}
   .sech{text-align:center;font-size:20px;font-weight:800;letter-spacing:-.02em;margin:10px 0 0}
   .label{justify-content:center;margin-top:46px} .label::before{content:"";flex:none;width:30px;height:1px;background:var(--line)} .label::after{flex:none;width:30px}
@@ -638,6 +682,14 @@ def glossary_page():
 """
 
 
+def news_bar(lang):
+    if not UPDATES:
+        return ""
+    d, ko, en, u = UPDATES[0]
+    t = ko if lang == "ko" else en
+    return f'<a class="news" href="{u}"><b>NEW</b><span class="nd">{d}</span><span class="nt">{t}</span><span class="na">→</span></a>'
+
+
 def home(lang="ko"):
     h = HOME_UI[lang]; P = "../" if lang == "en" else ""
     NT = (lambda n: NOTES_EN[n["slug"]]) if lang == "en" else (lambda n: n)
@@ -676,6 +728,7 @@ def home(lang="ko"):
 <style>{HOME_CSS}</style>
 </head>
 <body>
+{news_bar(lang)}
 <div class="wrap">
   <div class="top">
     <div class="brand"><svg viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="12" rx="6" ry="9" transform="rotate(32 12 12)" stroke="#5e7338" stroke-width="1.8"/><path d="M9.6 5.5c1.6 3.8 1.6 9.2 0 13" transform="rotate(32 12 12)" stroke="#5e7338" stroke-width="1.8" stroke-linecap="round"/></svg>AYUTA COFFEE LAB</div>

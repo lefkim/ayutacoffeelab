@@ -35,7 +35,7 @@ ORIGINS_EN = {
  1: dict(title="Gayo Coffee", short="Gayo",
    memo="The Gayo highlands at the northern tip of Sumatra. Brighter and softer than other Sumatran coffees, it is known as an 'easy drinking' cup: caramel and honey sweetness with a gentle touch of citrus.",
    chips=["Caramel & honey sweetness", "Smooth", "Citrus & berry", "Clean finish"],
-   specs=["Gayo highlands, Aceh (Lake Tawar)", "approx. 1,100–1,700 m", "Giling basah · washed/honey", "EU Protected Geographical Indication (2017)"]),
+   specs=["Gayo Highland, Aceh (Takengon, Lake Laut Tawar)", "approx. 900–1,700 m", "Giling basah · washed/honey", "EU Protected Geographical Indication (2017)"]),
  2: dict(title="Sidikalang Coffee", short="Sidikalang",
    memo="The Dairi highlands northwest of Lake Toba. Similar to Mandheling but noticeably gentler, with a soft, long finish of nuts, milk chocolate and caramel.",
    chips=["Nutty", "Milk chocolate", "Caramel", "Smooth", "Low acidity"],

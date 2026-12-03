@@ -40,3 +40,9 @@ LAB_CONTACT_EMAIL=협업메일주소 python3 archive.py ..
 - 용어는 `glossary_data.py`에 적어요: (용어, 검색 별칭, 풀이, 관련 링크).
 - 생두 도감(`bean_catalog.html`)의 '용어 풀이'도 자동으로 사전과 메인 검색에 들어가요. 별칭은 `archive.py`의 `GLOSS_ALIAS`.
 - 메인 검색창에서 용어를 치면 풀이가 바로 보이고, 누르면 사전의 그 용어로 가요.
+
+## 새 소식 한 줄 (메인 맨 위)
+- `updates.py`의 `UPDATES` 맨 앞 항목이 메인 맨 위에 떠요. 새 소식은 맨 앞에 추가하세요. 휴대폰에서 잘리지 않게 한국어는 20자 안팎으로.
+
+## 산지 보강 (origin_deep.py)
+- 산지 페이지 '숫자로 보기·더 자세히·출처' 칸은 `origin_deep.py`의 `DEEP`에 slug별로 적어요 (ko/en). 지금은 가요.
