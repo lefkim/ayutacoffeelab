@@ -663,6 +663,8 @@ def news_bar(lang):
         return ""
     d, ko, en, u = UPDATES[0]
     t = ko if lang == "ko" else en
+    if lang == "en" and u.split("#")[0] in ("glossary.html", "bean_catalog.html", "indonesia_origin_map.html", "cafe_pricing.html", "recipe.html"):
+        u = "../" + u
     return f'<a class="news" href="{u}"><b>NEW</b><span class="nd">{d}</span><span class="nt">{t}</span><span class="na">→</span></a>'
 
 
