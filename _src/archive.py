@@ -86,7 +86,7 @@ for r in RAW:
 for i in ISLANDS:
     i["origins"] = [o for o in ORIGINS if o["island"] == i["slug"]]
 
-NOTE_ISLAND = {"lab-coffee-001": ["java"]}
+NOTE_ISLAND = {"lab-coffee-001": ["java"], "lab-coffee-002": ["java", "sumatra"]}
 
 CSS = BASE_CSS + """
   .wrap{max-width:720px}
@@ -552,7 +552,7 @@ HOME_UI = {
                        ("Green bean catalog", "green bean catalog", "../bean_catalog.html")],
             foot='<div class="foot"><b>AYUTA COFFEE LAB</b><br>Ayuta Trading Co., Ltd.</div>', cover="Short cover", gl="", yt="AYUTA COFFEE LAB on YouTube", yt_s="Stories of Indonesian coffee and vanilla that make every cup taste better (in Korean)"),
 }
-LAB_IMG = {"lab-vanilla-001": "vanilla-001", "lab-indonesia-001": "indonesia-001", "lab-coffee-001": "coffee-001"}
+LAB_IMG = {n["slug"]: n["slug"][4:] for n in NOTES}
 
 
 # 같은 말을 다르게 쓰는 경우 (검색용 별칭)
