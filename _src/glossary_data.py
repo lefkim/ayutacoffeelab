@@ -34,8 +34,8 @@ GLOSS = [
 
 # 본문에서 이 말이 나오면 용어 사전으로 연결해요 (본문 속 표현 → 사전의 용어 이름). 페이지마다 처음 한 번만 링크돼요.
 LINK_KEYS = {
-    "길링 바사": "웨트헐 / 길링 바사 (Giling Basah)", "길링바사": "웨트헐 / 길링 바사 (Giling Basah)",
-    "웨트헐": "웨트헐 / 길링 바사 (Giling Basah)", "웻헐": "웨트헐 / 길링 바사 (Giling Basah)",
+    "길링 바사": "웻헐 / 길링 바사 (Giling Basah)", "길링바사": "웻헐 / 길링 바사 (Giling Basah)",
+    "웻헐": "웻헐 / 길링 바사 (Giling Basah)", "웨트헐": "웻헐 / 길링 바사 (Giling Basah)",
     "아나에로빅": "아나에로빅 (Anaerobic)", "익스텐디드 내추럴": "익스텐디드 내추럴 (Extended Natural)",
     "내추럴": "내추럴 (Natural)", "풀워시": "풀워시 (Full Wash · 워시드)", "워시드": "풀워시 (Full Wash · 워시드)",
     "BP": "BP", "Tugusari": "Tugusari", "투구사리": "Tugusari", "S795": "Lini S (S795)", "Lini S": "Lini S (S795)",

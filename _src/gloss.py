@@ -13,7 +13,7 @@ GLOSS_ALIAS = {
     "Sigararutang": "시가라루탕 시가라 우탕", "Kartika": "카르티카", "Typica / Typika": "티피카 티피카종",
     "Kopyol": "코퓰 코피올", "Red Bourbon": "레드 버번 레드부르봉 부르봉 버본",
     "내추럴 (Natural)": "내추럴 내츄럴 natural 건식", "익스텐디드 내추럴 (Extended Natural)": "익스텐디드 익스텐드 롱 내추럴",
-    "아나에로빅 (Anaerobic)": "애너로빅 혐기 무산소 anaerobic", "웨트헐 / 길링 바사 (Giling Basah)": "웻헐 웻헐링 웨트헐링 웨트 헐 wet hull wet-hulled 길링바사 습식 탈각 세미워시",
+    "아나에로빅 (Anaerobic)": "애너로빅 혐기 무산소 anaerobic", "웻헐 / 길링 바사 (Giling Basah)": "웻헐 웻헐링 웨트헐 웨트헐링 웨트 헐 wet hull wet-hulled 길링바사 습식 탈각 세미워시",
     "풀워시 (Full Wash · 워시드)": "풀워시드 풀 워시 워시드 washed 수세식 습식", "신도로 · 숨빙 (Sindoro · Sumbing)": "신도로 숨빙 산",
     "커핑 점수": "커핑 스코어 cupping score sca 점수", "밀도 (g/L)": "밀도 density", "그레이드 G1–G3": "등급 그레이드 grade g1 g2 g3", "핸드픽 (Hand-pick)": "핸드픽 핸드피킹 손으로 골라 선별",
 }
