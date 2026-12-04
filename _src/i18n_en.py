@@ -39,7 +39,7 @@ ORIGINS_EN = {
  2: dict(title="Sidikalang Coffee", short="Sidikalang",
    memo="The Dairi highlands northwest of Lake Toba. Similar to Mandheling but noticeably gentler, with a soft, long finish of nuts, milk chocolate and caramel.",
    chips=["Nutty", "Milk chocolate", "Caramel", "Smooth", "Low acidity"],
-   specs=["Dairi, North Sumatra (Bukit Barisan)", "approx. 1,200–1,500 m", "Giling basah", "Known for both Arabica and Robusta"]),
+   specs=["Dairi, North Sumatra (Bukit Barisan)", "approx. 1,200–1,500 m (arabica)", "Giling basah", "Robusta GI (2018) · arabica too"]),
  3: dict(title="Lintong Coffee", short="Lintong",
    memo="Highlands southwest of Lake Toba. Among the cleanest and most structured Sumatran coffees, it reads less like rough earth and more like a clean forest floor.",
    chips=["Cedar", "Dark chocolate", "Baking spice", "Clean earthiness", "Full body"],
